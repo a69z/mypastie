@@ -1,4 +1,3 @@
-import { gzip } from 'pako';
 import MIMEType from 'whatwg-mimetype';
 import { bytebinUrl, postUrl } from './constants';
 import { languageIds } from './highlighting';
@@ -25,7 +24,6 @@ export async function loadFromBytebin(id: string): Promise<LoadResult> {
       const type = contentTypeToLanguage(
         resp.headers.get('content-type') as string
       );
-
       document.title = 'pastes | ' + id;
       return { ok: true, content, type };
     } else {
@@ -42,19 +40,15 @@ export async function saveToBytebin(
   language: string
 ): Promise<string | null> {
   try {
-    const compressed = gzip(code);
     const contentType = languageToContentType(language);
-
     const resp = await fetch(postUrl, {
       method: 'POST',
       headers: {
         'Content-Type': contentType,
-        'Content-Encoding': 'gzip',
         'Accept': 'application/json',
       },
-      body: compressed,
+      body: code,
     });
-
     if (resp.ok) {
       const json = await resp.json();
       return json.key;

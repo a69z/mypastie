@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "paste-worker",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-07-05",
+  "observability": {
+    "enabled": true
+  },
+  "upload_source_maps": true,
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "PASTES_KV",
+      "id": "d559a97f3ae44c579190ac8bb2daab9b",
+      "preview_id": "66bb63b3a76744c7964a003b45cc19c1"
+    }
+  ]
+}
